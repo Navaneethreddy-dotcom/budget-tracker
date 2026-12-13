@@ -15,6 +15,7 @@ A web app to track daily expenses, see where your money goes, and stay within yo
 - MySQL
 - HTML, CSS, JavaScript
 
+
 ## How to Run
 1. Install Java, Maven and MySQL.
 2. Create a MySQL database named `budget_tracker`, then run `schema.sql` in it (for example with MySQL Workbench) to create the tables.
