@@ -8,6 +8,7 @@ var safeTextEl = document.getElementById("safeText");
 var gridEl = document.getElementById("grid");
 var todayListEl = document.getElementById("todayList");
 var emptyTodayEl = document.getElementById("emptyToday");
+var dateInputEl = document.getElementById("dateInput");
 
 var sheetEl = document.getElementById("sheet");
 var sheetIconEl = document.getElementById("sheetIcon");
@@ -147,6 +148,10 @@ function openSheet(category, expense) {
   currentExpense = expense;
   deleteArmed = false;
 
+  var today = new Date().toLocaleDateString("en-CA");
+  dateInputEl.max = today;
+  dateInputEl.value = expense ? String(expense.spentAt).substring(0, 10) : today;
+
   sheetIconEl.style.setProperty("--c", category.color);
   sheetIconEl.innerHTML = iconSvg(category.icon);
   sheetTitleEl.textContent = expense ? "Edit " + category.name : category.name;
@@ -169,10 +174,24 @@ async function saveExpense() {
     return;
   }
 
+  var date = dateInputEl.value;
+  if (!date) {
+    sheetErrorEl.textContent = "Please pick a date.";
+    return;
+  }
+
+  var time;
+  if (currentExpense) {
+    time = String(currentExpense.spentAt).substring(11, 19);
+  } else {
+    time = new Date().toLocaleTimeString("en-GB");
+  }
+
   var body = {
     amount: amount,
     note: noteInputEl.value.trim(),
-    category: { id: currentCategory.id }
+    category: { id: currentCategory.id },
+    spentAt: date + "T" + time
   };
 
   var url = "/api/expenses";

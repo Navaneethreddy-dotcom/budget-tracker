@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Manage buttons</title>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <a class="back" href="index.html">← Back</a>
+    <h1>Manage buttons</h1>
+    <p class="muted">Change the name, icon or color of a button, or delete the ones you don’t use.</p>
+
+    <div id="list" class="manage-list"></div>
+
+    <a class="btn btn-dark add-btn" href="category.html">+ Add new button</a>
+    <p id="problem" class="error" role="alert"></p>
+  </div>
+
+  <dialog id="confirm" class="sheet">
+    <h2 id="confirmTitle"></h2>
+    <p id="confirmText" class="muted" style="margin-top:8px"></p>
+
+    <div id="moveBox" hidden>
+      <label class="lb" for="moveSelect" style="display:block;margin-top:16px">Move them to</label>
+      <select id="moveSelect" class="note"></select>
+    </div>
+
+    <p id="confirmError" class="error" role="alert"></p>
+
+    <div class="sheet-actions">
+      <button id="confirmCancel" class="btn btn-light" type="button">Cancel</button>
+      <button id="confirmDelete" class="btn btn-danger" type="button">Delete</button>
+    </div>
+  </dialog>
+
+  <script src="icons.js"></script>
+  <script src="manage.js"></script>
+</body>
+</html>

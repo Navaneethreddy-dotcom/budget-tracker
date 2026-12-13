@@ -43,11 +43,13 @@ public class ExpenseController {
 
     @PostMapping
     public Expense addExpense(@RequestBody Expense expense) {
-        if (expense.getAmount() == null || expense.getAmount().signum() <= 0) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Amount must be more than 0");
-        }
+        checkAmount(expense);
         expense.setId(null);
-        expense.setSpentAt(LocalDateTime.now());
+        if (expense.getSpentAt() == null) {
+            expense.setSpentAt(LocalDateTime.now());
+        } else {
+            checkNotInFuture(expense.getSpentAt());
+        }
         return expenseRepository.save(expense);
     }
 
@@ -55,14 +57,32 @@ public class ExpenseController {
     public Expense updateExpense(@PathVariable Integer id, @RequestBody Expense updated) {
         Expense expense = expenseRepository.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Expense not found"));
+        checkAmount(updated);
+
         expense.setAmount(updated.getAmount());
         expense.setNote(updated.getNote());
         expense.setCategory(updated.getCategory());
+        if (updated.getSpentAt() != null) {
+            checkNotInFuture(updated.getSpentAt());
+            expense.setSpentAt(updated.getSpentAt());
+        }
         return expenseRepository.save(expense);
     }
 
     @DeleteMapping("/{id}")
     public void deleteExpense(@PathVariable Integer id) {
         expenseRepository.deleteById(id);
+    }
+
+    private void checkAmount(Expense expense) {
+        if (expense.getAmount() == null || expense.getAmount().signum() <= 0) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Amount must be more than 0");
+        }
+    }
+
+    private void checkNotInFuture(LocalDateTime when) {
+        if (when.isAfter(LocalDateTime.now().plusMinutes(5))) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Date cannot be in the future");
+        }
     }
 }

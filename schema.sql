@@ -32,6 +32,19 @@ CREATE TABLE `categories` (
 ) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
+
+CREATE TABLE IF NOT EXISTS recurring_expenses (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  amount DECIMAL(10, 2) NOT NULL,
+  note VARCHAR(255),
+  category_id INT NOT NULL,
+  day_of_month INT NOT NULL,
+  start_date DATE NOT NULL,
+  last_generated DATE,
+  active BOOLEAN NOT NULL DEFAULT TRUE,
+  FOREIGN KEY (category_id) REFERENCES categories(id)
+);
+
 --
 -- Table structure for table `expenses`
 --

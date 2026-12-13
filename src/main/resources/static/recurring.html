@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Recurring expenses</title>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <a class="back" href="index.html">← Back</a>
+    <h1>Recurring expenses</h1>
+    <p class="muted">Rent, subscriptions, bills. They are added automatically every month.</p>
+
+    <div id="list" class="manage-list"></div>
+    <p id="empty" class="muted"></p>
+
+    <button id="addBtn" class="btn btn-dark" type="button">+ Add recurring expense</button>
+    <p id="problem" class="error" role="alert"></p>
+  </div>
+
+  <dialog id="sheet" class="sheet">
+    <h2 id="sheetTitle" style="margin:0 0 14px"></h2>
+
+    <label class="lb" for="amountInput">Amount</label>
+    <div class="inp">
+      <span>₹</span>
+      <input id="amountInput" type="number" inputmode="decimal" min="0.01" step="0.01" placeholder="0" />
+    </div>
+
+    <label class="lb" for="categorySelect" style="display:block;margin-top:16px">Button</label>
+    <select id="categorySelect" class="note"></select>
+
+    <label class="lb" for="noteInput" style="display:block;margin-top:16px">Name or note</label>
+    <input id="noteInput" class="note" type="text" maxlength="100" placeholder="e.g. Rent" />
+
+    <div id="dateBox">
+      <label class="lb" for="startInput" style="display:block;margin-top:16px">First date</label>
+      <input id="startInput" class="note" type="date" />
+      <p class="muted" style="margin-top:6px">It repeats on this day every month. A past date adds the missed months now.</p>
+    </div>
+
+    <p id="sheetError" class="error" role="alert"></p>
+
+    <div class="sheet-actions">
+      <button id="sheetCancel" class="btn btn-light" type="button">Cancel</button>
+      <button id="sheetDelete" class="btn btn-danger" type="button" hidden>Delete</button>
+      <button id="sheetSave" class="btn btn-dark" type="button">Add</button>
+    </div>
+  </dialog>
+
+  <script src="icons.js"></script>
+  <script src="recurring.js"></script>
+</body>
+</html>

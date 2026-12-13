@@ -1,6 +1,7 @@
 var listEl = document.getElementById("list");
 var emptyEl = document.getElementById("empty");
 var problemEl = document.getElementById("problem");
+var dateInputEl = document.getElementById("dateInput");
 
 var sheetEl = document.getElementById("sheet");
 var sheetIconEl = document.getElementById("sheetIcon");
@@ -112,6 +113,9 @@ function openSheet(expense) {
   currentExpense = expense;
   deleteArmed = false;
 
+  dateInputEl.max = new Date().toLocaleDateString("en-CA");
+  dateInputEl.value = String(expense.spentAt).substring(0, 10);
+
   sheetIconEl.style.setProperty("--c", expense.category.color);
   sheetIconEl.innerHTML = iconSvg(expense.category.icon);
   sheetTitleEl.textContent = "Edit " + expense.category.name;
@@ -132,13 +136,20 @@ async function saveExpense() {
     return;
   }
 
+    var date = dateInputEl.value;
+  if (!date) {
+    sheetErrorEl.textContent = "Please pick a date.";
+    return;
+  }
+
   var response = await fetch("/api/expenses/" + currentExpense.id, {
     method: "PUT",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       amount: amount,
       note: noteInputEl.value.trim(),
-      category: { id: currentExpense.category.id }
+      category: { id: currentExpense.category.id },
+      spentAt: date + "T" + String(currentExpense.spentAt).substring(11, 19)
     })
   });
 

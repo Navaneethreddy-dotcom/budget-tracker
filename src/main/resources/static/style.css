@@ -910,3 +910,120 @@ dialog.sheet::backdrop {
 [hidden] {
   display: none !important;
 }
+
+/* ---------- Manage buttons page ---------- */
+.head-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 6px;
+}
+
+.head-row h2 {
+  margin: 0;
+}
+
+.link-btn {
+  color: var(--ink);
+  font: 600 14px system-ui;
+  text-decoration: underline;
+}
+
+.manage-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.m-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--card);
+  border-radius: 18px;
+  padding: 10px 14px;
+}
+
+.m-row .ic {
+  width: 40px;
+  height: 40px;
+}
+
+.m-name {
+  flex: 1;
+  font-weight: 600;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.m-btn {
+  border: 2px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  border-radius: 12px;
+  padding: 8px 12px;
+  font: 600 13px system-ui;
+  text-decoration: none;
+}
+
+.m-btn.del {
+  color: var(--red);
+  border-color: var(--red);
+}
+
+.add-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+/* ---------- Recurring page ---------- */
+.rule {
+  background: var(--card);
+  border-radius: 18px;
+  padding: 12px 14px;
+}
+
+.rule-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.rule-top .ic {
+  width: 40px;
+  height: 40px;
+}
+
+.rule-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.rule-main b {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rule-main small {
+  display: block;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.rule-amt {
+  color: var(--red);
+  font-weight: 700;
+}
+
+.rule-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 10px;
+}

@@ -26,10 +26,16 @@
 
     <p id="safeText" class="safe">Loading…</p>
 
-    <h2>What did you spend on?</h2>
+    <div class="head-row">
+      <h2>What did you spend on?</h2>
+      <a class="link-btn" href="manage.html">Manage</a>
+    </div>
     <div id="grid" class="grid"></div>
 
-    <h2>Today</h2>
+    <div class="head-row">
+      <h2>Today</h2>
+      <a class="link-btn" href="recurring.html">Recurring</a>
+    </div>
     <div id="todayList" class="today"></div>
     <p id="emptyToday" class="muted"></p>
 
@@ -60,6 +66,9 @@
       <span>₹</span>
       <input id="amountInput" type="number" inputmode="decimal" min="0.01" step="0.01" placeholder="0" />
     </div>
+
+    <label class="lb" for="dateInput" style="display:block;margin-top:16px">Date</label>
+    <input id="dateInput" class="note" type="date" />
 
     <label class="lb" for="noteInput" style="display:block;margin-top:16px">Note (optional)</label>
     <input id="noteInput" class="note" type="text" maxlength="100" placeholder="e.g. Lunch with friends" />
