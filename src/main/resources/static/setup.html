@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Set your budget</title>
+  <script src="theme.js"></script>  
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <h1>What’s your monthly budget?</h1>
+    <p class="muted">This is the amount you plan to spend in a month. You only enter it once.</p>
+
+    <div class="card">
+      <label class="lb" for="budgetInput">Monthly amount</label>
+      <div class="inp">
+        <span>₹</span>
+        <input id="budgetInput" type="number" inputmode="numeric" min="1" placeholder="20000" />
+      </div>
+    </div>
+
+    <div class="quick">
+      <button class="q" type="button" data-amount="10000">₹10,000</button>
+      <button class="q" type="button" data-amount="15000">₹15,000</button>
+      <button class="q" type="button" data-amount="20000">₹20,000</button>
+      <button class="q" type="button" data-amount="30000">₹30,000</button>
+    </div>
+
+    <p class="muted">You can edit it anytime from the home screen.</p>
+    <p id="errorMsg" class="error" role="alert"></p>
+
+    <h2>How it works</h2>
+    <div class="step"><i>1</i>Tap a button like Food or Travel</div>
+    <div class="step"><i>2</i>Enter the amount. Date and time are saved for you</div>
+    <div class="step"><i>3</i>See what you spent and what’s left</div>
+
+    <button id="continueBtn" class="btn btn-dark go" type="button">Continue</button>
+  </div>
+
+  <script src="setup.js"></script>
+</body>
+</html>

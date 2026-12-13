@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Add your own button</title>
+  <script src="theme.js"></script> 
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <a class="back" href="index.html">← Back</a>
+    <h1>Add your own button</h1>
+    <p class="muted">Make a button for something you spend on often, like Coffee or Gym.</p>
+
+    <div class="card">
+      <label class="lb" for="nameInput">Name</label>
+      <input id="nameInput" class="name-input" type="text" maxlength="20" placeholder="e.g. Coffee" />
+    </div>
+
+    <fieldset class="field">
+      <legend>Icon</legend>
+      <div id="iconPicks" class="picks"></div>
+    </fieldset>
+
+    <fieldset class="field">
+      <legend>Color</legend>
+      <div id="colorPicks" class="picks"></div>
+    </fieldset>
+
+    <h2>Preview</h2>
+    <div class="tile" id="preview">
+      <span id="previewIcon" class="ic"></span>
+      <span id="previewName">Your button</span>
+    </div>
+
+    <p id="errorMsg" class="error" role="alert"></p>
+    <button id="saveBtn" class="btn btn-dark" type="button">Save button</button>
+  </div>
+
+  <script src="icons.js"></script>
+  <script src="category.js"></script>
+</body>
+</html>
