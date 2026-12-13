@@ -17,7 +17,7 @@ A web app to track daily expenses, see where your money goes, and stay within yo
 
 ## How to Run
 1. Install Java, Maven and MySQL.
-2. Create a MySQL database named `budget_tracker`.
+2. Create a MySQL database named `budget_tracker`, then run `schema.sql` in it (for example with MySQL Workbench) to create the tables.
 3. In the project folder, create a file named `local.properties` with this line:
    `spring.datasource.password=YOUR_MYSQL_PASSWORD`
 4. Run the app: `./mvnw spring-boot:run`
